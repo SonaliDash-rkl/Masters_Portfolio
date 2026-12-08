@@ -5,19 +5,19 @@
    ============================================================ */
 
 :root {
-  /* Color tokens — dark glass theme (single, deliberate dark look) */
-  --ink: #eef3ec;
-  --paper: #0e1512;          /* deep green-charcoal ground */
-  --ground-2: #121b17;       /* slightly lifted surface (nav) */
-  --card: rgba(255, 255, 255, 0.045);   /* glass surface */
-  --card-solid: #141d19;     /* opaque fallback where blur can't apply */
-  --accent: #e4b961;         /* warm gold */
-  --accent-soft: #f0d49a;    /* lighter gold for hovers */
-  --accent-tint: rgba(228, 185, 97, 0.13);
-  --text-secondary: #a4b1a7;
-  --border: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --focus-ring: #e4b961;
+  /* Color tokens — light theme (off-white, maroon accent) */
+  --ink: #20271f;            /* near-black warm text */
+  --paper: #f5f4ef;          /* off-white ground */
+  --ground-2: #ffffff;       /* lifted surface (nav) */
+  --card: #ffffff;           /* solid white cards */
+  --card-solid: #ffffff;
+  --accent: #6b1420;         /* maroon */
+  --accent-soft: #8a2230;    /* lighter maroon for hovers */
+  --accent-tint: rgba(107, 20, 32, 0.08);
+  --text-secondary: #5d6459;
+  --border: rgba(20, 24, 18, 0.12);
+  --border-strong: rgba(20, 24, 18, 0.20);
+  --focus-ring: #6b1420;
 
   /* Spacing scale */
   --sp-1: 4px;
@@ -59,9 +59,8 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(1100px 620px at 12% -8%, rgba(228, 185, 97, 0.10), transparent 60%),
-    radial-gradient(900px 520px at 100% 2%, rgba(96, 156, 120, 0.09), transparent 55%),
-    radial-gradient(1000px 700px at 50% 120%, rgba(228, 185, 97, 0.06), transparent 60%),
+    radial-gradient(1100px 620px at 12% -8%, rgba(107, 20, 32, 0.05), transparent 60%),
+    radial-gradient(900px 520px at 100% 2%, rgba(107, 20, 32, 0.035), transparent 55%),
     var(--paper);
   background-attachment: fixed;
   color: var(--ink);
@@ -220,7 +219,7 @@ section:last-of-type {
   padding-top: var(--sp-8);
   padding-bottom: var(--sp-8);
   background:
-    linear-gradient(180deg, rgba(9, 13, 11, 0.62) 0%, rgba(9, 13, 11, 0.70) 55%, rgba(9, 13, 11, 0.85) 100%),
+    linear-gradient(180deg, rgba(43, 10, 17, 0.52) 0%, rgba(33, 11, 15, 0.60) 55%, rgba(23, 10, 13, 0.74) 100%),
     url("../assets/images/hero-bg.jpg") center center / cover no-repeat;
   border-bottom: 1px solid var(--border);
 }
@@ -1062,11 +1061,9 @@ footer {
 .pc-card,
 .pc-arrow {
   background: var(--card);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
-  backdrop-filter: blur(14px) saturate(120%);
   border-color: var(--border);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 2px rgba(20, 24, 18, 0.04),
+    0 8px 24px rgba(20, 24, 18, 0.08);
 }
 
 .card:hover,
@@ -1093,8 +1090,8 @@ footer {
 /* Primary button: gold fill needs dark ink */
 .btn-primary {
   background: linear-gradient(135deg, var(--accent), var(--accent-soft));
-  color: #10140f;
-  box-shadow: 0 6px 18px rgba(228, 185, 97, 0.22);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(107, 20, 32, 0.22);
 }
 
 .btn-primary:hover {
@@ -1110,19 +1107,18 @@ footer {
 
 /* Hero portrait: circular avatar with a gold glow ring */
 .hero-photo {
-  border: 2px solid rgba(228, 185, 97, 0.55);
-  box-shadow: 0 0 0 6px rgba(228, 185, 97, 0.08),
-    0 18px 50px rgba(0, 0, 0, 0.5),
-    0 0 60px rgba(228, 185, 97, 0.14);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px rgba(107, 20, 32, 0.45),
+    0 14px 36px rgba(20, 24, 18, 0.25);
 }
 
 /* Journey track line + markers a touch brighter on dark */
 .journey-marker {
-  box-shadow: 0 0 10px rgba(228, 185, 97, 0.35);
+  box-shadow: 0 0 0 4px rgba(107, 20, 32, 0.10);
 }
 
 .journey-item.is-current .journey-marker {
-  box-shadow: 0 0 14px rgba(228, 185, 97, 0.6);
+  box-shadow: 0 0 0 5px rgba(107, 20, 32, 0.18);
 }
 
 /* Project card image headers: darker glass tint so light diagrams sit cleanly */
@@ -1187,4 +1183,127 @@ footer {
 
 .cred-link:hover {
   border-bottom-color: var(--accent);
+}
+
+/* Light theme: hero stays a vivid stadium banner with light text */
+.hero .eyebrow { color: #ecc987; }
+.hero-name { color: #ffffff; }
+.hero-role { color: #ecc987; }
+.hero-summary { color: rgba(255, 255, 255, 0.90); }
+.hero .chip {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+/* Centered intro / hero */
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.hero-inner > div {
+  width: 100%;
+  max-width: 760px;
+}
+.hero-photo {
+  float: none;
+  margin: 0 auto var(--sp-4);
+  shape-outside: none;
+}
+.hero-summary {
+  margin-left: auto;
+  margin-right: auto;
+}
+.credential-strip {
+  justify-content: center;
+}
+
+/* Intro fills the first screen (no scroll), wider content, comfortable inset */
+.hero {
+  min-height: calc(100vh - 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--sp-5);
+  padding-bottom: var(--sp-5);
+}
+.hero-inner > div {
+  max-width: 1000px;
+}
+.hero-photo {
+  width: 140px;
+  height: 140px;
+}
+.hero-summary {
+  font-size: 1rem;
+}
+
+/* Compact the intro so it fits one screen */
+.hero {
+  padding-top: var(--sp-4);
+  padding-bottom: var(--sp-4);
+}
+.hero-inner > div {
+  max-width: 1120px;
+}
+.hero-photo {
+  width: 116px;
+  height: 116px;
+  margin-bottom: var(--sp-3);
+}
+.hero .eyebrow {
+  margin-bottom: var(--sp-1);
+}
+.hero-name {
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.7rem);
+  margin-bottom: var(--sp-2);
+}
+.hero-role {
+  margin-bottom: var(--sp-3);
+}
+.hero-summary {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: var(--sp-4);
+}
+.hero-summary p + p {
+  margin-top: var(--sp-2);
+}
+
+.gh-robot {
+  display: inline-block;
+  font-size: 1.1em;
+  transform-origin: 50% 80%;
+  animation: ghbob 1.8s ease-in-out infinite;
+}
+@keyframes ghbob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-2px) rotate(-9deg); }
+  75% { transform: translateY(-2px) rotate(9deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gh-robot { animation: none; }
+}
+
+/* GitHub call-to-action in the Projects section */
+.gh-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--sp-1);
+  margin-bottom: var(--sp-2);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  border-radius: 999px;
+  padding: 9px 18px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(107, 20, 32, 0.22);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+.gh-cta:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
 }
